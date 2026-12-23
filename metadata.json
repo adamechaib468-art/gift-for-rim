@@ -1,0 +1,6 @@
+{
+  "name": "For RIM — Birthday Surprise",
+  "description": "A cinematic interactive birthday surprise for RIM featuring a 3D animated envelope, heartfelt Arabic letter, synchronized orchestral music, and a luminous galaxy text portrait.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

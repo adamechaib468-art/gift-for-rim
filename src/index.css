@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+:root {
+  --cosmos-bg: #030108;
+  --cosmos-plum: #160726;
+  --cosmos-rose: #ec4899;
+  --cosmos-blush: #f9a8d4;
+  --cosmos-pearl: #fdf2f8;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-arabic-serif: 'Amiri', Georgia, serif;
+  --font-arabic-sans: 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cosmos-bg);
+    color: var(--cosmos-pearl);
+    font-family: var(--font-arabic-sans);
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.font-arabic-poetic {
+  font-family: var(--font-arabic-serif);
+}
+
+.font-arabic-ui {
+  font-family: var(--font-arabic-sans);
+}
+
+/* Safe area padding helpers for iPhone Safari */
+.pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Smooth cinematic keyframes */
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateX(4deg) rotateY(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotateX(-3deg) rotateY(3deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes gentleHintPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 18px), -145px, 0) scale(1.1) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes softGlowText {
+  0%,
+  100% {
+    text-shadow:
+      0 0 18px rgba(244, 114, 182, 0.55),
+      0 0 42px rgba(192, 132, 252, 0.35),
+      0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+  50% {
+    text-shadow:
+      0 0 28px rgba(249, 168, 212, 0.85),
+      0 0 64px rgba(236, 72, 153, 0.45),
+      0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@keyframes letterLineReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes rimNameReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.92);
+    letter-spacing: 0.42em;
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    letter-spacing: 0.22em;
+    filter: blur(0px);
+  }
+}
+
+@keyframes sealPop {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  35% {
+    transform: translate(-50%, -50%) scale(1.16) rotate(-4deg);
+    opacity: 1;
+    filter: brightness(1.6) drop-shadow(0 0 24px rgba(249, 168, 212, 0.95));
+  }
+  100% {
+    transform: translate(-50%, -140%) scale(0.45) rotate(14deg);
+    opacity: 0;
+    filter: brightness(2) blur(8px);
+  }
+}
+
+@keyframes innerLightBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  40% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+@keyframes ctaBreath {
+  0%,
+  100% {
+    box-shadow:
+      0 0 22px rgba(236, 72, 153, 0.45),
+      0 8px 28px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 38px rgba(244, 114, 182, 0.72),
+      0 12px 34px rgba(168, 85, 247, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+}
+
+.envelope-float {
+  animation: floatGentle 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.envelope-halo {
+  animation: pulseHalo 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hint-pulse {
+  animation: gentleHintPulse 2.8s ease-in-out infinite;
+}
+
+.glow-text-soft {
+  animation: softGlowText 4.5s ease-in-out infinite;
+}
+
+.cta-glow {
+  animation: ctaBreath 3.2s ease-in-out infinite;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Elegant custom scrollbar inside letter on very short screens */
+.letter-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.letter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-float,
+  .envelope-halo,
+  .hint-pulse,
+  .glow-text-soft,
+  .cta-glow,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
+}
